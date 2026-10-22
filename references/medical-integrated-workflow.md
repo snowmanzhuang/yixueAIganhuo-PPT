@@ -29,7 +29,7 @@ Use numbered emoji labels:
 
 1️⃣ 页数：这次生成多少页 PPT？
 
-2️⃣ 风格：请打开风格选择页，选 001-019 后回复序号。
+2️⃣ 风格：请打开风格选择页，选 001-027 后回复序号。
 {style_selector_url}
 不选则默认：001 通用提示词风格。
 ```
@@ -47,7 +47,7 @@ If a PaddleOCR-VL token is already detected, do not show the OCR prompt; ask onl
 
 The page count remains a hard gate: ask the user for the target slide count unless the request already contains an explicit count. Do not default to any page count. Do not offer preset page-count choices. Store `target_slide_count_confirmed` and the numeric `TARGET_SLIDE_COUNT` in `task_state.json`.
 
-The style selector is optional. If the user gives a valid selector (`001`-`019`, a matching style name fragment, or a style JSON filename/path), store it as `style_selector` and pass it to the upstream worker as `STYLE_SELECTOR`. If the user does not choose a style, store and pass `STYLE_SELECTOR=001`.
+The style selector is optional. If the user gives a valid selector (`001`-`027`, a matching style name fragment, or a style JSON filename/path), store it as `style_selector` and pass it to the upstream worker as `STYLE_SELECTOR`. If the user does not choose a style, store and pass `STYLE_SELECTOR=001`.
 
 ## Task Routing
 
@@ -220,6 +220,7 @@ Each 页面生成 worker owns one slide image. The worker receives:
 - prompt file path
 - required output path under `slides/`
 - style reference slide image paths
+- the prompt's `slideNN.references.json`, containing bundled style-only samples when selected
 - Figure asset paths bound to the slide
 - image backend contract
 
@@ -227,6 +228,7 @@ Required behavior:
 
 - Use `editppt image generate/edit/batch`.
 - Use `editppt image edit` when the slide prompt includes source Figure inputs or style reference images.
+- Merge/deduplicate the sidecar's `reference_images` with slide01/slide02 continuity references and pass them as actual `--image` inputs. For `020`–`027`, the bundled approved sample guides background fading, palette and academic visual hierarchy only; its text and scientific diagram are not fixed content or original Figure evidence. A missing declared style sample is a failure, not permission to silently skip it.
 - Write the final full-slide image to `slides/slideNN.png`.
 - Write `slide_results/slideNN.json` with output path, dimensions, prompt path, reference images, figure inputs, backend command, start/end timestamps, and `passed`.
 - Verify output dimensions are suitable for a 16:9 PowerPoint slide. Preferred canvas is `2560x1440`.

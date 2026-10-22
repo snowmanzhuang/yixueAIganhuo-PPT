@@ -1,6 +1,6 @@
 {
-  "html": "/Users/dr.sm/Downloads/还不错的ppt模板/output/style_selector_html/yixueAIganhuo_ppt_style_selector.html",
-  "assets": 38,
+  "html": "yixueAIganhuo_ppt_style_selector.html",
+  "assets": 62,
   "styles": [
     {
       "index": "001",
@@ -153,6 +153,110 @@
       "template": "assets/019_template.jpg",
       "example": "assets/019_example_6slides.jpg",
       "has_template": true
+    },
+    {
+      "index": "020",
+      "name": "莫奈睡莲雾光",
+      "note": "睡莲、水面与薄雾；浅蓝绿、柔粉与雾紫。沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。",
+      "example": "assets/020_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../020_莫奈睡莲雾光医学汇报PPT风格提示词.json",
+      "template": "assets/020_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/020_approved.png"
+    },
+    {
+      "index": "021",
+      "name": "梵高橄榄园",
+      "note": "橄榄园与流动笔触；橄榄绿、金黄与深蓝。沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。",
+      "example": "assets/021_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../021_梵高橄榄园医学汇报PPT风格提示词.json",
+      "template": "assets/021_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/021_approved.png"
+    },
+    {
+      "index": "022",
+      "name": "毕加索立体海湾",
+      "note": "海湾与立体几何；低饱和蓝绿、赭色与米灰。沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。",
+      "example": "assets/022_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../022_毕加索立体海湾医学汇报PPT风格提示词.json",
+      "template": "assets/022_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/022_approved.png"
+    },
+    {
+      "index": "023",
+      "name": "穆夏鸢尾新艺术",
+      "note": "鸢尾花与新艺术曲线；鼠尾草绿、浅紫与柔金。沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。",
+      "example": "assets/023_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../023_穆夏鸢尾新艺术医学汇报PPT风格提示词.json",
+      "template": "assets/023_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/023_approved.png"
+    },
+    {
+      "index": "024",
+      "name": "吴冠中江南水墨",
+      "note": "江南民居、树影与水墨点线；黑白灰与克制的彩点。沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。",
+      "example": "assets/024_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../024_吴冠中江南水墨医学汇报PPT风格提示词.json",
+      "template": "assets/024_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/024_approved.png"
+    },
+    {
+      "index": "025",
+      "name": "张大千泼彩山水",
+      "note": "远山、云气与泼彩；石青、石绿与墨色。沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。",
+      "example": "assets/025_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../025_张大千泼彩山水医学汇报PPT风格提示词.json",
+      "template": "assets/025_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/025_approved.png"
+    },
+    {
+      "index": "026",
+      "name": "葛饰北斋浮世海岸",
+      "note": "木刻松枝、浪线与富士远景；靛蓝、灰青与近白海天。",
+      "example": "assets/026_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../026_葛饰北斋浮世海岸医学汇报PPT风格提示词.json",
+      "template": "assets/026_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/026_approved.png"
+    },
+    {
+      "index": "027",
+      "name": "丰子恺人文小景",
+      "note": "疏枝、舟行与日常小景；简练墨线、灰青与浅绿。",
+      "example": "assets/027_example_6slides.png",
+      "has_template": true,
+      "preview_kind": "paired_six_slide_panels",
+      "style_json": "../027_丰子恺人文小景医学汇报PPT风格提示词.json",
+      "template": "assets/027_template.png",
+      "example_kind": "medical_concept_diagrams",
+      "slides_per_panel": 6,
+      "approved_reference": "assets/027_approved.png"
     }
   ]
 }

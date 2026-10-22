@@ -93,6 +93,24 @@ python3 scripts/01_build_slide_prompt_v20260504.py \
 
 Style selectors can be a number such as `1`, `001`, `009`, a full filename, a filename/name fragment such as `冷蓝斜切`, or a direct JSON path. `--style-json` is still supported for backward-compatible explicit paths. Use `--list-styles` to inspect available styles.
 
+## Approved Painter Styles and Image Inputs
+
+Styles `020`–`027` are 莫奈、梵高、毕加索、穆夏、吴冠中、张大千、葛饰北斋、丰子恺. The style JSONs retain the existing key schema and include `metadata.visual_reference`, resolved relative to the JSON file. These are the approved single-slide visual samples bundled inside this skill, not research evidence. The selector separately displays two six-slide preview panels per painter style: general templates on the left and medical concept examples on the right. Those montage previews are for browsing; actual single-slide generation continues to use the `_approved.png` image declared in `metadata.visual_reference`, not a montage.
+
+Use their complete style keys for new topics and page types. Preserve the `010` academic hierarchy, coherent accent lines and circular icons, backgrounds fading naturally from the perimeter toward a near-white center, and 100% opaque pure-white content cards. Do not fix future slides to the sample's cell-signaling topic, `03` number, five rows, or a single two-column layout. Scientific diagrams follow the `illustration` rules; do not inherit residual rendering flaws from a preview.
+
+Inspect the selected style and its resolved image inputs without loading a plan:
+
+```bash
+python3 scripts/01_build_slide_prompt_v20260504.py 020 --describe-style
+```
+
+When the builder writes `slideNN.txt`, it also writes `slideNN.references.json`. The sidecar contains `reference_images` and `reference_roles`; for styles without a bundled sample, the lists are empty. Rebuilding a prompt refreshes both files.
+
+The parent must read this sidecar and provide its image paths as real worker/backend inputs. Merge them with the slide 1/2 continuity images and pass each through `editppt image edit --image <path>`. A path mentioned only inside the text prompt does not count as an image input. Keep `style_only` images separate from original Figure evidence, and apply the role instructions so the sample supplies background transition, palette, typography, cards and icon language while the current plan supplies the actual content. If a declared bundled reference is missing, fix the package or report the missing image rather than silently generating without it.
+
+## Prompt Construction and Validation
+
 This script loads the selected style JSON, selects the keys in `generation_keys`, expands their full Chinese instructions, and appends the slide plan and hard constraints. If the plan lacks structured `generation_keys`, the script infers defaults by slide number and asset usage. Do not hand-write a short replacement prompt unless the user explicitly asks for a lightweight test.
 
 Before dispatching any 页面生成 worker, validate the prompt:

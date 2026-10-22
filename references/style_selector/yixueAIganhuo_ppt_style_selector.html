@@ -132,6 +132,9 @@
       border: 1px solid #e5e9ec;
       background: #fff;
     }
+    .preview-link { display: block; }
+    .style-json-link { display: inline-block; margin: 12px 4px 2px; color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+    .artist-guidance { color: var(--muted); line-height: 1.7; margin: 0 0 18px; }
     .footer-note { margin-top: 30px; color: var(--muted); text-align: center; line-height: 1.7; }
     .hidden { display: none; }
     @media (max-width: 980px) {
@@ -150,7 +153,7 @@
       <div class="hero-main">
         <div class="eyebrow">yixueAIganhuo-PPT style selector</div>
         <h1>选择 PPT 视觉风格</h1>
-        <p>这里汇总 19 种医学学术 PPT 风格。每个风格左侧为模板参考图，右侧为同一篇医学文献生成的 6 页 PPT 输出示例，用于帮助你在制作前判断视觉方向。实际制作时会按你选择的风格进入可编辑 PPT 输出流程。</p>
+        <p>这里汇总 27 种医学学术 PPT 风格，每种均以左右两个面板展示模板图与实例图。020–027 为新增画家风格：左侧 6 页通用模板，右侧 6 页医学应用示例（概念示意）。001–019 保留原有模板及同一篇医学文献的 6 页输出示例（001 为通用提示词示意）。点击预览可查看大图。</p>
       </div>
       <aside class="instruction-card">
         <h3>使用方式</h3>
@@ -162,8 +165,8 @@
     </section>
 
     <section class="toolbar" aria-label="筛选和跳转">
-      <input class="search" id="search" type="search" placeholder="搜索序号或风格名，例如 013、水墨、深蓝、粉棕">
-      <nav class="number-nav" aria-label="风格序号跳转"><a href="#style-001">001</a><a href="#style-002">002</a><a href="#style-003">003</a><a href="#style-004">004</a><a href="#style-005">005</a><a href="#style-006">006</a><a href="#style-007">007</a><a href="#style-008">008</a><a href="#style-009">009</a><a href="#style-010">010</a><a href="#style-011">011</a><a href="#style-012">012</a><a href="#style-013">013</a><a href="#style-014">014</a><a href="#style-015">015</a><a href="#style-016">016</a><a href="#style-017">017</a><a href="#style-018">018</a><a href="#style-019">019</a></nav>
+      <input class="search" id="search" type="search" placeholder="搜索序号或风格名，例如 020、莫奈、北斋、水墨">
+      <nav class="number-nav" aria-label="风格序号跳转"><a href="#style-001">001</a><a href="#style-002">002</a><a href="#style-003">003</a><a href="#style-004">004</a><a href="#style-005">005</a><a href="#style-006">006</a><a href="#style-007">007</a><a href="#style-008">008</a><a href="#style-009">009</a><a href="#style-010">010</a><a href="#style-011">011</a><a href="#style-012">012</a><a href="#style-013">013</a><a href="#style-014">014</a><a href="#style-015">015</a><a href="#style-016">016</a><a href="#style-017">017</a><a href="#style-018">018</a><a href="#style-019">019</a><a href="#style-020">020</a><a href="#style-021">021</a><a href="#style-022">022</a><a href="#style-023">023</a><a href="#style-024">024</a><a href="#style-025">025</a><a href="#style-026">026</a><a href="#style-027">027</a></nav>
     </section>
 
     <section class="style-list" id="styleList">
@@ -567,9 +570,227 @@
       </div>
     </article>
 
+
+
+    <article class="style-card artist-card" id="style-020" data-index="020" data-name="莫奈睡莲雾光">
+      <header class="card-head">
+        <div>
+          <div class="style-number">020</div>
+          <h2>莫奈睡莲雾光</h2>
+          <p>睡莲、水面与薄雾；浅蓝绿、柔粉与雾紫。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="020">复制 020</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/020_template.png" target="_blank" rel="noopener" aria-label="查看 020 莫奈睡莲雾光 6 页通用医学汇报模板">
+            <img src="assets/020_template.png" alt="020 莫奈睡莲雾光 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/020_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 020 莫奈睡莲雾光 6 页医学应用示例（概念示意）">
+            <img src="assets/020_example_6slides.png" alt="020 莫奈睡莲雾光 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../020_莫奈睡莲雾光医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
+    <article class="style-card artist-card" id="style-021" data-index="021" data-name="梵高橄榄园">
+      <header class="card-head">
+        <div>
+          <div class="style-number">021</div>
+          <h2>梵高橄榄园</h2>
+          <p>橄榄园与流动笔触；橄榄绿、金黄与深蓝。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="021">复制 021</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/021_template.png" target="_blank" rel="noopener" aria-label="查看 021 梵高橄榄园 6 页通用医学汇报模板">
+            <img src="assets/021_template.png" alt="021 梵高橄榄园 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/021_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 021 梵高橄榄园 6 页医学应用示例（概念示意）">
+            <img src="assets/021_example_6slides.png" alt="021 梵高橄榄园 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../021_梵高橄榄园医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
+    <article class="style-card artist-card" id="style-022" data-index="022" data-name="毕加索立体海湾">
+      <header class="card-head">
+        <div>
+          <div class="style-number">022</div>
+          <h2>毕加索立体海湾</h2>
+          <p>海湾与立体几何；低饱和蓝绿、赭色与米灰。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="022">复制 022</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/022_template.png" target="_blank" rel="noopener" aria-label="查看 022 毕加索立体海湾 6 页通用医学汇报模板">
+            <img src="assets/022_template.png" alt="022 毕加索立体海湾 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/022_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 022 毕加索立体海湾 6 页医学应用示例（概念示意）">
+            <img src="assets/022_example_6slides.png" alt="022 毕加索立体海湾 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../022_毕加索立体海湾医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
+    <article class="style-card artist-card" id="style-023" data-index="023" data-name="穆夏鸢尾新艺术">
+      <header class="card-head">
+        <div>
+          <div class="style-number">023</div>
+          <h2>穆夏鸢尾新艺术</h2>
+          <p>鸢尾花与新艺术曲线；鼠尾草绿、浅紫与柔金。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="023">复制 023</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/023_template.png" target="_blank" rel="noopener" aria-label="查看 023 穆夏鸢尾新艺术 6 页通用医学汇报模板">
+            <img src="assets/023_template.png" alt="023 穆夏鸢尾新艺术 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/023_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 023 穆夏鸢尾新艺术 6 页医学应用示例（概念示意）">
+            <img src="assets/023_example_6slides.png" alt="023 穆夏鸢尾新艺术 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../023_穆夏鸢尾新艺术医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
+    <article class="style-card artist-card" id="style-024" data-index="024" data-name="吴冠中江南水墨">
+      <header class="card-head">
+        <div>
+          <div class="style-number">024</div>
+          <h2>吴冠中江南水墨</h2>
+          <p>江南民居、树影与水墨点线；黑白灰与克制的彩点。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="024">复制 024</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/024_template.png" target="_blank" rel="noopener" aria-label="查看 024 吴冠中江南水墨 6 页通用医学汇报模板">
+            <img src="assets/024_template.png" alt="024 吴冠中江南水墨 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/024_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 024 吴冠中江南水墨 6 页医学应用示例（概念示意）">
+            <img src="assets/024_example_6slides.png" alt="024 吴冠中江南水墨 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../024_吴冠中江南水墨医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
+    <article class="style-card artist-card" id="style-025" data-index="025" data-name="张大千泼彩山水">
+      <header class="card-head">
+        <div>
+          <div class="style-number">025</div>
+          <h2>张大千泼彩山水</h2>
+          <p>远山、云气与泼彩；石青、石绿与墨色。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="025">复制 025</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/025_template.png" target="_blank" rel="noopener" aria-label="查看 025 张大千泼彩山水 6 页通用医学汇报模板">
+            <img src="assets/025_template.png" alt="025 张大千泼彩山水 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/025_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 025 张大千泼彩山水 6 页医学应用示例（概念示意）">
+            <img src="assets/025_example_6slides.png" alt="025 张大千泼彩山水 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../025_张大千泼彩山水医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
+    <article class="style-card artist-card" id="style-026" data-index="026" data-name="葛饰北斋浮世海岸">
+      <header class="card-head">
+        <div>
+          <div class="style-number">026</div>
+          <h2>葛饰北斋浮世海岸</h2>
+          <p>海岸、浪纹与远山；靛蓝、浅青与暖米色。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="026">复制 026</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/026_template.png" target="_blank" rel="noopener" aria-label="查看 026 葛饰北斋浮世海岸 6 页通用医学汇报模板">
+            <img src="assets/026_template.png" alt="026 葛饰北斋浮世海岸 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/026_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 026 葛饰北斋浮世海岸 6 页医学应用示例（概念示意）">
+            <img src="assets/026_example_6slides.png" alt="026 葛饰北斋浮世海岸 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../026_葛饰北斋浮世海岸医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
+    <article class="style-card artist-card" id="style-027" data-index="027" data-name="丰子恺人文小景">
+      <header class="card-head">
+        <div>
+          <div class="style-number">027</div>
+          <h2>丰子恺人文小景</h2>
+          <p>人物、树木与日常小景；淡墨、柔绿与暖赭。</p>
+        </div>
+        <button class="copy-button" type="button" data-style="027">复制 027</button>
+      </header>
+      <p class="artist-guidance">沿用 010 学术信息体系，画面中央自然淡化，内容卡保持纯白。</p>
+      <div class="compare-grid">
+        <section class="image-panel">
+          <div class="panel-label"><span>模板图</span><small>6 页通用医学汇报模板</small></div>
+          <a class="preview-link" href="assets/027_template.png" target="_blank" rel="noopener" aria-label="查看 027 丰子恺人文小景 6 页通用医学汇报模板">
+            <img src="assets/027_template.png" alt="027 丰子恺人文小景 6 页通用医学汇报模板" loading="lazy">
+          </a>
+        </section>
+        <section class="image-panel example-panel">
+          <div class="panel-label"><span>实例图</span><small>6 页医学应用示例（概念示意）</small></div>
+          <a class="preview-link" href="assets/027_example_6slides.png" target="_blank" rel="noopener" aria-label="查看 027 丰子恺人文小景 6 页医学应用示例（概念示意）">
+            <img src="assets/027_example_6slides.png" alt="027 丰子恺人文小景 6 页医学应用示例（概念示意）" loading="lazy">
+          </a>
+        </section>
+      </div>
+      <a class="style-json-link" href="../027_丰子恺人文小景医学汇报PPT风格提示词.json" target="_blank" rel="noopener">查看风格提示词 JSON</a>
+    </article>
+
     </section>
 
-    <p class="footer-note">提示：右侧实例图仅展示 6 页 PPT 的视觉效果。正式任务会根据你的主题、素材和所选风格生成完整 PPT，并进入可编辑 PPT 输出流程。</p>
+    <p class="footer-note">提示：020–027 每种风格均为左侧六页模板、右侧六页医学概念示例。画家风格沿用 010 学术信息体系，中央自然淡化、内容卡纯白；概念图不代表具体论文结果。正式任务会根据你的主题、素材和所选风格制作完整可编辑 PPT。</p>
   </main>
   <script>
     const cards = Array.from(document.querySelectorAll('.style-card'));
@@ -582,12 +803,33 @@
       });
     });
 
+    document.querySelectorAll('.number-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        search.value = '';
+        cards.forEach(card => card.classList.remove('hidden'));
+      });
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(text); return; } catch (error) { /* Use local-file fallback. */ }
+      }
+      const field = document.createElement('textarea');
+      field.value = text;
+      field.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.appendChild(field);
+      field.select();
+      const copied = document.execCommand('copy');
+      field.remove();
+      if (!copied) throw new Error('Clipboard unavailable');
+    }
+
     document.querySelectorAll('.copy-button').forEach(button => {
       button.addEventListener('click', async () => {
         const style = button.dataset.style;
         const text = `选择 ${style}`;
         try {
-          await navigator.clipboard.writeText(text);
+          await copyText(text);
           button.textContent = '已复制 ' + style;
           button.classList.add('copied');
           setTimeout(() => {
@@ -595,7 +837,7 @@
             button.classList.remove('copied');
           }, 1400);
         } catch (error) {
-          button.textContent = style;
+          window.prompt('请复制以下风格序号：', text);
         }
       });
     });
