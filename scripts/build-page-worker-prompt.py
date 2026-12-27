@@ -93,6 +93,10 @@ def build_prompt(run_dir: Path, page: dict, page_dir: Path) -> str:
     missing = [p for p in replacements if p in prompt]
     if missing:
         raise SystemExit(f"Unfilled placeholders in worker prompt: {missing}")
+    if (page_dir / "authoring.json").exists():
+        prompt += """
+After the mandatory reference reading, read authoring.json in this page folder. It is the structured source for this authored page. Its evidence list gives exact original files and measured xyxy frames. Use original bytes for each source, register asset_provenance; do not redraw scientific evidence. If background is present use that exact shared clean base file, no duplicate border decorations. Copy originals into this page assets folder. All other foreground assets require the normal separation workflow. For body pages assign layout_role to each required text_boxes item (title, number, citation) and to a single native rect for rule when requested. Use a single plain text field per role. Honor the coordinates in body_style, scaled from its canvas. Build and preview use this policy automatically. Fix collisions in adjacent content. Avoid per-page font overrides. No editable-note copy may appear on the canvas.
+"""
     return prompt
 
 

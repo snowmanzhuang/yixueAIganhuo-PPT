@@ -14,14 +14,84 @@
       "role": "title",
       "title": "人 RPE 细胞的三维超微结构图谱",
       "core_message": "建立整套 PPT 的医学学术风格基准",
-      "layout": {"structure": "cover", "regions": [{"name": "title_area", "position": "left", "width_ratio": "0.55", "height_ratio": "0.7", "content_type": "text"}, {"name": "illustration_area", "position": "right", "width_ratio": "0.4", "height_ratio": "0.8", "content_type": "illustration"}]},
-      "content": {"main_points": [], "text_blocks": [], "figures_or_charts_needed": [], "scientific_illustration_needed": true, "must_be_scientifically_accurate": ["RPE apical processes", "basal infoldings", "photoreceptor outer segment adjacency"]},
-      "assets": {"required": [], "placement": []},
-      "bottom_bar": {"type": "citation", "text": "Lindell et al., IOVS 2023"},
-      "references": ["Lindell et al., IOVS 2023"],
+      "layout": {
+        "structure": "cover",
+        "regions": [
+          {
+            "name": "title_area",
+            "position": "left",
+            "width_ratio": "0.55",
+            "height_ratio": "0.7",
+            "content_type": "text"
+          },
+          {
+            "name": "illustration_area",
+            "position": "right",
+            "width_ratio": "0.4",
+            "height_ratio": "0.8",
+            "content_type": "illustration"
+          }
+        ]
+      },
+      "content": {
+        "main_points": [],
+        "text_blocks": [],
+        "figures_or_charts_needed": [],
+        "scientific_illustration_needed": true,
+        "must_be_scientifically_accurate": [
+          "RPE apical processes",
+          "basal infoldings",
+          "photoreceptor outer segment adjacency"
+        ]
+      },
+      "assets": {
+        "required": [],
+        "placement": []
+      },
+      "bottom_bar": {
+        "type": "citation",
+        "text": "Lindell et al., IOVS 2023"
+      },
+      "references": [
+        "Lindell et al., IOVS 2023"
+      ],
       "speaker_notes_zh": "这一页用于建立整套汇报的主题和视觉风格。",
-      "generation_keys": {"global": ["medical_academic_slide", "layout_geometry", "typography_and_evidence", "avoid_style"], "continuity": [], "illustration": ["scientific_illustration_style"], "asset_embedding": ["cover_no_asset"], "negative_constraints": ["avoid_fake_metadata"]},
-      "notes": "封面通常不嵌入原始论文 figure。"
+      "generation_keys": {
+        "global": [
+          "medical_academic_slide",
+          "layout_geometry",
+          "typography_and_evidence",
+          "avoid_style"
+        ],
+        "continuity": [],
+        "illustration": [
+          "scientific_illustration_style"
+        ],
+        "asset_embedding": [
+          "cover_no_asset"
+        ],
+        "negative_constraints": [
+          "avoid_fake_metadata"
+        ]
+      },
+      "notes": "封面通常不嵌入原始论文 figure。",
+      "layout_regions": {
+        "header": "保持模板标题层级",
+        "main": "x5–95%、y16–84%，左标题右解剖定位，示意图与标题分离。",
+        "footer": "低调文献区"
+      },
+      "screen_text": [],
+      "footer_citation": "Lindell et al., IOVS 2023",
+      "visual_intent": "建立整套 PPT 的医学学术风格基准",
+      "avoid": "不要使用仿造的临床图片或数据",
+      "evidence_review": {
+        "required": false,
+        "reason": "示例仅演示计划格式，无输入论文原图。",
+        "alternatives": "生成示意，正式制作前核对引文与授权原件。"
+      },
+      "asset_bindings": [],
+      "style_reference_images": [],
+      "depends_on": []
     },
     {
       "slide_id": "slide02",
@@ -29,14 +99,94 @@
       "role": "background",
       "title": "研究背景与核心问题",
       "core_message": "二维证据不足以解释 RPE 的真实三维功能界面",
-      "layout": {"structure": "two_column", "regions": [{"name": "problem_text", "position": "left", "width_ratio": "0.48", "height_ratio": "0.75", "content_type": "text"}, {"name": "rpe_schema", "position": "right", "width_ratio": "0.48", "height_ratio": "0.75", "content_type": "illustration"}]},
-      "content": {"main_points": ["RPE 与视网膜外节相邻", "顶端突起和基底内褶构成复杂界面", "需要三维重建理解结构功能"], "text_blocks": [], "figures_or_charts_needed": [], "scientific_illustration_needed": true, "must_be_scientifically_accurate": ["RPE cell body", "apical microvilli", "basal infoldings"]},
-      "assets": {"required": [], "placement": []},
-      "bottom_bar": {"type": "scientific_question", "text": "RPE 细胞的膜表面积与细胞器组织如何支持其功能？"},
-      "references": ["Lindell et al., IOVS 2023"],
+      "layout": {
+        "structure": "two_column",
+        "regions": [
+          {
+            "name": "problem_text",
+            "position": "left",
+            "width_ratio": "0.48",
+            "height_ratio": "0.75",
+            "content_type": "text"
+          },
+          {
+            "name": "rpe_schema",
+            "position": "right",
+            "width_ratio": "0.48",
+            "height_ratio": "0.75",
+            "content_type": "illustration"
+          }
+        ]
+      },
+      "content": {
+        "main_points": [
+          "RPE 与视网膜外节相邻",
+          "顶端突起和基底内褶构成复杂界面",
+          "需要三维重建理解结构功能"
+        ],
+        "text_blocks": [],
+        "figures_or_charts_needed": [],
+        "scientific_illustration_needed": true,
+        "must_be_scientifically_accurate": [
+          "RPE cell body",
+          "apical microvilli",
+          "basal infoldings"
+        ]
+      },
+      "assets": {
+        "required": [],
+        "placement": []
+      },
+      "bottom_bar": {
+        "type": "scientific_question",
+        "text": "RPE 细胞的膜表面积与细胞器组织如何支持其功能？"
+      },
+      "references": [
+        "Lindell et al., IOVS 2023"
+      ],
       "speaker_notes_zh": "第二页承接封面风格，提出为什么需要三维结构证据。",
-      "generation_keys": {"global": ["medical_academic_slide", "layout_geometry", "typography_and_evidence", "avoid_style"], "continuity": ["slide2_inherit_slide1"], "illustration": ["embedded_scientific_illustration"], "asset_embedding": [], "negative_constraints": ["avoid_fake_metadata"]},
-      "notes": "必须参考 slide01。"
+      "generation_keys": {
+        "global": [
+          "medical_academic_slide",
+          "layout_geometry",
+          "typography_and_evidence",
+          "avoid_style"
+        ],
+        "continuity": [
+          "slide2_inherit_slide1"
+        ],
+        "illustration": [
+          "embedded_scientific_illustration"
+        ],
+        "asset_embedding": [],
+        "negative_constraints": [
+          "avoid_fake_metadata"
+        ]
+      },
+      "notes": "必须参考 slide01。",
+      "layout_regions": {
+        "header": "保持模板标题层级",
+        "main": "x5–95%、y16–84%，左侧两个结构示意同尺度比较，右侧标注局部放大。",
+        "footer": "低调文献区"
+      },
+      "screen_text": [
+        "RPE 与视网膜外节相邻",
+        "顶端突起和基底内褶构成复杂界面",
+        "需要三维重建理解结构功能"
+      ],
+      "footer_citation": "Lindell et al., IOVS 2023",
+      "visual_intent": "二维证据不足以解释 RPE 的真实三维功能界面",
+      "avoid": "不要使用仿造的临床图片或数据",
+      "evidence_review": {
+        "required": false,
+        "reason": "示例仅演示计划格式，无输入论文原图。",
+        "alternatives": "生成示意，正式制作前核对引文与授权原件。"
+      },
+      "asset_bindings": [],
+      "style_reference_images": [],
+      "depends_on": [
+        "slide01"
+      ]
     },
     {
       "slide_id": "slide03",
@@ -44,14 +194,96 @@
       "role": "methods",
       "title": "方法设计：从供体人眼到单细胞三维体积重建",
       "core_message": "SBFSEM 与人工/CNN 分割形成可量化三维结构图谱",
-      "layout": {"structure": "flowchart", "regions": [{"name": "workflow", "position": "center", "width_ratio": "0.95", "height_ratio": "0.55", "content_type": "flowchart"}, {"name": "parameters", "position": "bottom", "width_ratio": "0.95", "height_ratio": "0.25", "content_type": "table"}]},
-      "content": {"main_points": ["供体眼固定", "SBFSEM 串行成像", "人工与 CNN 分割", "三维重建与形态测量"], "text_blocks": [], "figures_or_charts_needed": [], "scientific_illustration_needed": true, "must_be_scientifically_accurate": ["serial block-face scanning electron microscopy", "3D reconstruction"]},
-      "assets": {"required": [], "placement": []},
-      "bottom_bar": {"type": "take_home", "text": "方法重点是定量表面积、体积和拓扑关系。"},
-      "references": ["Lindell et al., IOVS 2023"],
+      "layout": {
+        "structure": "flowchart",
+        "regions": [
+          {
+            "name": "workflow",
+            "position": "center",
+            "width_ratio": "0.95",
+            "height_ratio": "0.55",
+            "content_type": "flowchart"
+          },
+          {
+            "name": "parameters",
+            "position": "bottom",
+            "width_ratio": "0.95",
+            "height_ratio": "0.25",
+            "content_type": "table"
+          }
+        ]
+      },
+      "content": {
+        "main_points": [
+          "供体眼固定",
+          "SBFSEM 串行成像",
+          "人工与 CNN 分割",
+          "三维重建与形态测量"
+        ],
+        "text_blocks": [],
+        "figures_or_charts_needed": [],
+        "scientific_illustration_needed": true,
+        "must_be_scientifically_accurate": [
+          "serial block-face scanning electron microscopy",
+          "3D reconstruction"
+        ]
+      },
+      "assets": {
+        "required": [],
+        "placement": []
+      },
+      "bottom_bar": {
+        "type": "take_home",
+        "text": "方法重点是定量表面积、体积和拓扑关系。"
+      },
+      "references": [
+        "Lindell et al., IOVS 2023"
+      ],
       "speaker_notes_zh": "第三页在前两页风格基础上进入方法流程。",
-      "generation_keys": {"global": ["medical_academic_slide", "layout_geometry", "typography_and_evidence", "avoid_style"], "continuity": ["slide3_plus_inherit_slide1_slide2"], "illustration": ["embedded_scientific_illustration"], "asset_embedding": [], "negative_constraints": ["avoid_fake_metadata"]},
-      "notes": "必须同时参考 slide01 和 slide02。"
+      "generation_keys": {
+        "global": [
+          "medical_academic_slide",
+          "layout_geometry",
+          "typography_and_evidence",
+          "avoid_style"
+        ],
+        "continuity": [
+          "slide3_plus_inherit_slide1_slide2"
+        ],
+        "illustration": [
+          "embedded_scientific_illustration"
+        ],
+        "asset_embedding": [],
+        "negative_constraints": [
+          "avoid_fake_metadata"
+        ]
+      },
+      "notes": "必须同时参考 slide01 和 slide02。",
+      "layout_regions": {
+        "header": "保持模板标题层级",
+        "main": "x5–95%、y16–84%，四个过程节点从左到右，下部标注各步输入与输出。",
+        "footer": "低调文献区"
+      },
+      "screen_text": [
+        "供体眼固定",
+        "SBFSEM 串行成像",
+        "人工与 CNN 分割",
+        "三维重建与形态测量"
+      ],
+      "footer_citation": "Lindell et al., IOVS 2023",
+      "visual_intent": "SBFSEM 与人工/CNN 分割形成可量化三维结构图谱",
+      "avoid": "不要使用仿造的临床图片或数据",
+      "evidence_review": {
+        "required": false,
+        "reason": "示例仅演示计划格式，无输入论文原图。",
+        "alternatives": "生成示意，正式制作前核对引文与授权原件。"
+      },
+      "asset_bindings": [],
+      "style_reference_images": [],
+      "depends_on": [
+        "slide01",
+        "slide02"
+      ]
     }
   ]
 }

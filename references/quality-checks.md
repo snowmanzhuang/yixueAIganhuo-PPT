@@ -8,10 +8,12 @@ These checks apply only to the upstream medical planning worker.
 - PDF Figure estimates are based on main Figure numbers, not subfigure letters.
 - Raw extracted image candidates are separated from final usable evidence Figures.
 - Discarded images have explicit reasons.
-- Tables are not counted as Figures unless the parent explicitly requests table images.
+- Index tables separately, including vector tables. Select relevant tables as evidence, retain headings and critical footnotes.
 - Final `figure_inventory.json` maps usable evidence assets to source page/caption when available.
 
 ## Plan Quality
+
+- Apply authoring-contract.md. Default to detailed Chinese oral notes with evidence interpretation; verify against the final image. Notes never enter the visible copy.
 
 - `ppt_plan.json` has exactly one entry per target slide.
 - Slide ids and numbers are continuous.

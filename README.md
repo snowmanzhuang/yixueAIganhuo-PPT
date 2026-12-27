@@ -33,11 +33,20 @@
 
 ![slide22 editable comparison](docs/editable-comparison-slide22.webp)
 
-## 19 种风格可选
+## 27 种风格可选
 
-生成前可以选择 001-019 号风格。不选择时默认使用 `001 通用医学汇报PPT风格`。
+生成前可以选择 001–027 号风格。不选择时默认使用 `001 通用医学汇报PPT风格`。
 
-![19 styles template overview](docs/style-selector-19-template-overview.webp)
+001–019 为基础模板，020–027 为画家风格。下图展示前 19 套，完整样张见[风格选择器](references/style_selector/yixueAIganhuo_ppt_style_selector.html)。安装后运行 `python3 scripts/start-style-selector.py --background`，在浏览器中打开命令返回的地址。
+
+![前 19 套模板概览](docs/style-selector-19-template-overview.webp)
+
+## 医学图表和演讲备注
+
+- 先核对论文图表、子图与来源，再为每页选择证据。CT、病理切片和原表保留为可单独移动的图片，标题、标签和图注使用可编辑文本框。
+- 每套模板按各自的样式统一正文标题、页码和引文。010 使用秋叶麦田背景，封面和致谢页独立排版。
+- 默认生成详细中文演讲备注，正文通常每页 180–280 字，结合读图顺序、判断依据和易错点，按授课时长调整。可以要求简短备注或不写备注。
+- 只需预览时可指定“仅生成 PNG”。生成器将讲稿与可见文字分开。完整制作流程和计划字段见[制作与验收说明](references/authoring-contract.md)。
 
 ## 适合哪些场景
 
@@ -76,7 +85,9 @@ git clone https://github.com/snowmanzhuang/yixueAIganhuo-PPT.git ~/.codex/skills
 
 ```bash
 cd ~/.codex/skills/yixueAIganhuo-PPT
-python3 -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt -e ./cli
+editppt setup
+editppt doctor
 ```
 
 如果你的环境使用虚拟环境或 `uv`，可以按自己的 Python 环境管理方式安装依赖。
@@ -86,7 +97,7 @@ python3 -m pip install -r requirements.txt
 如果你不想自己敲命令，可以直接对 Codex 说：
 
 ```text
-帮我把 https://github.com/snowmanzhuang/yixueAIganhuo-PPT 安装或更新到 ~/.codex/skills/yixueAIganhuo-PPT，然后进入这个目录，按 requirements.txt 安装 Python 依赖。
+帮我把 https://github.com/snowmanzhuang/yixueAIganhuo-PPT 安装或更新到 ~/.codex/skills/yixueAIganhuo-PPT，然后进入这个目录，安装 requirements.txt 的依赖和 ./cli 中的 editppt，运行 editppt setup 与 editppt doctor。
 ```
 
 ## 快速开始
@@ -110,7 +121,7 @@ python3 -m pip install -r requirements.txt
 
 1️⃣ 页数：这次生成多少页 PPT？
 
-2️⃣ 风格：请打开风格选择页，选 001-019 后回复序号。
+2️⃣ 风格：请打开风格选择页，选 001–027 后回复序号。
 不选则默认：001 通用提示词风格。
 
 3️⃣ OCR：未检测到 PaddleOCR-VL token。
@@ -141,21 +152,17 @@ https://aistudio.baidu.com/account/accessToken
 
 ```text
 output/yixueAIganhuo-PPT/<run_id>/
-├── plans/
-│   └── ppt_plan.json
-├── prompts/
-│   └── slideNN.txt
-├── slides/
-│   └── slideNN.png
+├── plans/ppt_plan.json
+├── prompts/                  # slideNN.txt, slideNN.references.json
+├── slides/                   # slideNN.png
 ├── slide_results/
-│   └── slideNN.json
-├── editppt_run/
-│   ├── pages/
-│   ├── manifest.json
-│   └── final outputs
-├── editable.pptx
-├── image-only.pptx
-└── notes_manifest.json
+├── PNG/                      # 01.png, 02.png, ...
+├── checks/
+└── editppt_run/
+    ├── pages/
+    ├── deck_manifest.json
+    ├── notes_manifest.json
+    └── final/                # *_edited.pptx, *_image_only.pptx
 ```
 
 实际文件名会根据运行目录和 `editppt` 输出略有差异，但最终报告会明确列出：

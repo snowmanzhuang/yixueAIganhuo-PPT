@@ -7,6 +7,7 @@ from PIL import Image
 from deck_run_state import now_iso, read_json, rel_to_run, save_deck, set_run_status, sha256_file, write_json
 from deck_run_state import DEFAULT_MAX_CONCURRENT_PAGES
 from _input_normalization import normalize_inputs
+from worker_budget import resolve_worker_budget
 
 
 WIDE_SLIDE = {"width": 13.333, "height": 7.5, "size_mode": "wide"}
@@ -184,18 +185,23 @@ def main():
     parser.add_argument(
         "--max-concurrent-pages",
         type=int,
-        default=DEFAULT_MAX_CONCURRENT_PAGES,
-        help=f"Maximum page subagents that may be dispatched at the same time. Default: {DEFAULT_MAX_CONCURRENT_PAGES}.",
+        default=None,
+        help=f"Maximum simultaneous page workers, bounded by Codex/session limits. Current default: {DEFAULT_MAX_CONCURRENT_PAGES}.",
     )
     args = parser.parse_args()
-    if args.max_concurrent_pages < 1:
-        raise SystemExit("--max-concurrent-pages must be >= 1")
+    try:
+        budget = resolve_worker_budget(requested=args.max_concurrent_pages)
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from exc
+    args.max_concurrent_pages = budget["effective_worker_limit"]
 
     deck_path = normalize_inputs(args.inputs, out_root=args.out_root, job_dir=args.job_dir, dpi=args.dpi)
     run_dir = deck_path.parent
     if not (run_dir / "pages").exists():
         raise SystemExit(f"Input normalization did not create pages/: {run_dir}")
     deck = upgrade_deck_manifest(deck_path, args.max_concurrent_pages)
+    deck["worker_budget"] = budget
+    save_deck(run_dir, deck)
     print(deck_path)
     print(f"run_id={deck['run_id']}")
     print(f"pages={deck['page_count']}")

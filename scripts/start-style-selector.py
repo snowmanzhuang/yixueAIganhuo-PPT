@@ -14,6 +14,7 @@ import webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Dict, Optional
+from urllib.parse import urlsplit
 
 
 HTML_FILE = "yixueAIganhuo_ppt_style_selector.html"
@@ -24,6 +25,15 @@ DEFAULT_BACKGROUND_TTL_SECONDS = 3600
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:
         return
+
+    def do_GET(self) -> None:
+        # Keep old bookmarks working after exposing the references directory.
+        if urlsplit(self.path).path in {"/", f"/{HTML_FILE}"}:
+            self.send_response(302)
+            self.send_header("Location", f"/style_selector/{HTML_FILE}")
+            self.end_headers()
+            return
+        super().do_GET()
 
 
 def skill_root() -> Path:
@@ -96,7 +106,9 @@ def print_banner(url: str, file_url: str, *, background: bool, pid: Optional[int
 
 
 def serve(root: Path, port: int, ttl_seconds: int) -> int:
-    handler = functools.partial(QuietHandler, directory=str(root))
+    # The page links to ../020_*.json as well as its local assets. Serving
+    # references/ makes both HTTP and direct-file navigation resolve correctly.
+    handler = functools.partial(QuietHandler, directory=str(root.parent))
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), handler)
     except OSError as exc:
@@ -180,7 +192,7 @@ def main() -> int:
     root = html_dir()
     html_path = validate_assets(root)
     port = choose_port(args.port)
-    url = f"http://127.0.0.1:{port}/{HTML_FILE}"
+    url = f"http://127.0.0.1:{port}/style_selector/{HTML_FILE}"
     file_url = html_path.resolve().as_uri()
 
     if args.serve:

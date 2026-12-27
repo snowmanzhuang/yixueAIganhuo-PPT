@@ -179,9 +179,9 @@ editppt run finalize <task>/editppt_run
 - agent pool 先给医学上游 worker，用于 source understanding、Figure inventory、`ppt_plan.json`、speaker notes 和 prompt 写作。
 - 上游完成后，按依赖派发多个页面生成 worker。
 - 任意页面图通过 `validate-slide-ready.py` 后，立即派发对应 page worker，不等待全部页面图完成。
-- 一旦已有页面图完成，页面生成并发降到 2 以内。
-- agent pool gradually reallocates worker slots to page workers。
-- 剩余 worker 资源优先给下游 page worker。
+- 总 worker 预算按 `SKILL.md` 的 Concurrency 规则，从 Codex 配置与当前会话容量取较小上限；图像生成、页面重建及其他活动 worker 共用该预算。
+- 不再固定限制为 2 个图像 worker 或 5/6 个页面 worker；满足 slide 1/2 依赖后，按空闲容量派发。
+- 图像和页面队列均有就绪任务时，为两者保留容量，空闲名额优先处理等待中的页面重建。
 - page worker 并发继续受 `page_jobs.json.max_concurrent_pages` 控制。
 - 同一页不能被重复派发。
 - 失败页面必须先诊断 root cause，再 `editppt run reset` 后重派。

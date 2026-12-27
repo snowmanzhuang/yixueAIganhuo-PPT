@@ -120,6 +120,8 @@ editppt prepare input.pdf
 
 Purpose: normalize a single image, multiple images, a PDF, or an image-based PPTX into a run directory and generate `deck_manifest.json`, `page_jobs.json`, `notes_manifest.json`, plus per-page `pages/page_NNN/source.png`, `page_request.json`, and text hints.
 
+Worker concurrency defaults to the positive limit in the user's Codex `[agents]` configuration (`max_concurrent_threads_per_session` or `max_threads`, taking the smaller when both exist). The parent resolves the current session ceiling with `scripts/resolve-worker-budget.py --session-capacity <total-agent-slots>` and passes the returned worker limit to `--max-concurrent-pages`; `EDITPPT_SESSION_WORKER_LIMIT` can supply a lower session ceiling to CLI subprocesses. An explicit page limit may lower, but cannot exceed, a known Codex/session ceiling. If neither is available, the unchanged fallback is 6. This is a shared agent budget across image generation, page conversion, and other active session workers, not a separate full pool for each stage.
+
 In the `FULL_AUTHORING_FROM_SOURCE` branch, prompt and slide-image gates are mandatory. Before dispatching a slide image worker, run `scripts/validate-slide-prompt.py` on `prompts/slideNN.txt`. After image generation, run `scripts/validate-slide-ready.py` against the real generated `slides/slideNN.png` and require `status: "IMAGE_READY"`, `passed: true`, `editppt image generate/edit/batch` provenance, and nonblank 16:9 content. Do not call `editppt prepare` to initialize a run from blank or white placeholder PNGs, `slides/sources` images, any generated slide that lacks `slide_results/slideNN.json`, or any slide prompt that failed the rich prompt gate.
 
 ```bash

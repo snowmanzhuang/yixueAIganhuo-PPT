@@ -4,6 +4,8 @@ Use the numbered style prompt JSON files under `references/` as the style prompt
 
 Do not send the entire JSON file to GPT Image 2. Select only the keys needed for the current slide, but always expand the selected keys into their full text before calling GPT Image 2. Do not replace the selected style keys with a short summary such as "medical academic style".
 
+Use [authoring-contract.md](authoring-contract.md) for required plan fields and post-generation checks. Only visible text, per-page art direction, geometry, role-specific inputs and the chosen style rules are sent to the image model. Presenter notes, filenames and internal data stay outside prompts. The builder compiles directly to this format. Retain the prompt, sidecar and hashes unmodified.
+
 ## Default Key Groups
 
 For most slides, include:
@@ -105,7 +107,7 @@ Inspect the selected style and its resolved image inputs without loading a plan:
 python3 scripts/01_build_slide_prompt_v20260504.py 020 --describe-style
 ```
 
-When the builder writes `slideNN.txt`, it also writes `slideNN.references.json`. The sidecar contains `reference_images` and `reference_roles`; for styles without a bundled sample, the lists are empty. Rebuilding a prompt refreshes both files.
+When the builder writes `slideNN.txt`, it also writes `slideNN.references.json`. The sidecar contains `reference_images` and `reference_roles`; the list combines bundled samples and user style images, empty when neither is present. Rebuilding a prompt refreshes both files.
 
 The parent must read this sidecar and provide its image paths as real worker/backend inputs. Merge them with the slide 1/2 continuity images and pass each through `editppt image edit --image <path>`. A path mentioned only inside the text prompt does not count as an image input. Keep `style_only` images separate from original Figure evidence, and apply the role instructions so the sample supplies background transition, palette, typography, cards and icon language while the current plan supplies the actual content. If a declared bundled reference is missing, fix the package or report the missing image rather than silently generating without it.
 

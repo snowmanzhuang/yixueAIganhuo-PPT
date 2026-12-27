@@ -1,3 +1,5 @@
+For new authored slides follow [authoring-contract.md](authoring-contract.md) first. Always verify raw slides and restore evidence with slide_delivery.py before the PNG export is used. Run bind_authoring.py after adding pages and before dispatch. Detailed speaker notes are the default.
+
 # Medical Integrated Workflow
 
 This reference describes the single-skill workflow inside `yixueAIganhuo-PPT`.
@@ -164,7 +166,7 @@ Do not call `editppt prepare` until the preflight passes. The generated slide mu
 13. As soon as the first generated page image passes preflight, create the downstream run:
 
 ```bash
-editppt prepare <task>/slides/slide01.png --job-dir <task>/editppt_run
+editppt prepare <task>/PNG/01.png --job-dir <task>/editppt_run --max-concurrent-pages <worker_limit>
 ```
 
 14. As later slide images finish, run the same preflight for each slide:
@@ -178,7 +180,7 @@ python yixueAIganhuo-PPT/scripts/validate-slide-ready.py \
 15. Append only preflight-passed slides:
 
 ```bash
-editppt run add-page <task>/editppt_run <task>/slides/slideNN.png --source-page <N>
+editppt run add-page <task>/editppt_run <task>/PNG/NN.png --source-page <N>
 ```
 
 16. Use the page-worker loop:
@@ -197,7 +199,7 @@ Use this branch only for `DIRECT_VISUAL_CONVERSION`.
 1. Create the downstream run from the existing visual input:
 
 ```bash
-editppt prepare <visual-input> --job-dir <task>/editppt_run
+editppt prepare <visual-input> --job-dir <task>/editppt_run --max-concurrent-pages <worker_limit>
 ```
 
 2. Run the same page-worker loop used by the full authoring branch.
@@ -243,12 +245,11 @@ Forbidden behavior:
 
 ## Concurrency Policy
 
+- Follow the shared budget in `SKILL.md` → Concurrency. Resolve it with `scripts/resolve-worker-budget.py --session-capacity <total-agent-slots>`, store `effective_worker_limit`, and pass that ceiling to `editppt prepare --max-concurrent-pages`. Count all active session workers, including other tasks, before each dispatch. The CLI default follows Codex configuration; the current session's smaller limit takes precedence.
 - The agent pool begins with the upstream planning worker; source understanding, Figure inventory, `ppt_plan.json`, speaker notes, and prompt writing are delegated there.
-- Before any slide image exists, the parent may briefly allow more 页面生成 worker jobs when dependency rules permit them.
-- After the first generated page image exists, slide-image generation concurrency is reduced to 2 or less.
+- Fill free slots with dependency-ready image and page jobs; do not impose a fixed image-worker count. Slide 1 and slide 2 still establish continuity before later image jobs become ready.
 - As soon as any generated slide image passes preflight, dispatch a page worker for that page immediately.
-- The agent pool gradually reallocates worker slots to page workers as validated slide images accumulate.
-- Reserve remaining worker capacity for downstream page workers.
+- When both queues contain ready work, keep capacity for both and prioritize waiting page conversions as slots free up. The image pool and page pool share the same total worker ceiling.
 - `editppt` page worker concurrency remains bounded by `page_jobs.json.max_concurrent_pages`.
 - Never dispatch two workers for the same slide/page.
 - Do not re-dispatch a failed page unchanged. Read its `validation.json` or `slide_results/slideNN.json`, fix the root cause, reset state, then dispatch a fresh worker.

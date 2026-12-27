@@ -24,6 +24,8 @@ from urllib import error, request
 
 from io import BytesIO
 
+from worker_budget import codex_config_path
+
 DEFAULT_MODEL = "gpt-image-2"
 DEFAULT_SIZE = "2560x1440"
 DEFAULT_QUALITY = "medium"
@@ -48,7 +50,7 @@ MAX_BATCH_JOBS = 500
 DEFAULT_CONFIG_HOME = "~/.editppt"
 DEFAULT_CODEX_AUTH_FILE = "~/.codex/auth.json"
 DEFAULT_CODEX_RESPONSES_BASE_URL = "https://chatgpt.com/backend-api/codex"
-DEFAULT_CODEX_RESPONSES_MODEL = "gpt-5.5"
+DEFAULT_CODEX_RESPONSES_MODEL = "gpt-6-astra"
 ENV_FIELDS = ("OPENAI_API_KEY", "OPENAI_BASE_URL", "IMAGE_TO_EDITABLE_PPT_IMAGE_MODEL")
 MAX_CODEX_RESPONSE_BYTES = 64 * 1024 * 1024
 MAX_CODEX_BASE64_CHARS = 64 * 1024 * 1024
@@ -207,6 +209,32 @@ def _load_runtime_env() -> None:
 
 def _default_model() -> str:
     return os.getenv("IMAGE_TO_EDITABLE_PPT_IMAGE_MODEL", DEFAULT_MODEL)
+
+
+def _codex_responses_model(config_path: Optional[Path] = None) -> str:
+    """Keep the Responses coordinator separate from the image-generation model."""
+    explicit = os.getenv("CODEX_RESPONSES_MODEL", "").strip()
+    if explicit:
+        return explicit
+    path = Path(config_path) if config_path is not None else codex_config_path()
+    if path.is_file():
+        try:
+            text = path.read_text(encoding="utf-8")
+            try:
+                import tomllib
+            except ImportError:
+                # The CLI also supports Python 3.10. Read only a top-level
+                # quoted model key, stopping before the first TOML table.
+                top_level = re.split(r"(?m)^\s*\[", text, maxsplit=1)[0]
+                match = re.search(r'''(?m)^\s*model\s*=\s*(["'])([^"'\r\n]+)\1\s*(?:#.*)?$''', top_level)
+                configured = match.group(2) if match else None
+            else:
+                configured = tomllib.loads(text).get("model")
+            if isinstance(configured, str) and configured.strip():
+                return configured.strip()
+        except (OSError, ValueError):
+            _warn(f"Could not read the Responses model from {path}; using {DEFAULT_CODEX_RESPONSES_MODEL}.")
+    return DEFAULT_CODEX_RESPONSES_MODEL
 
 
 def _api_base_url() -> Optional[str]:
@@ -831,7 +859,7 @@ def _run_codex_image(
         _warn("Codex OAuth image backend does not support API-only compression/moderation options; using API fallback for this request.")
         return False
 
-    responses_model = os.getenv("CODEX_RESPONSES_MODEL", DEFAULT_CODEX_RESPONSES_MODEL)
+    responses_model = _codex_responses_model()
     body = _codex_body(
         prompt=prompt,
         image_paths=image_paths,

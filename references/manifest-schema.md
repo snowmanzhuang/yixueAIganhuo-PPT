@@ -23,7 +23,7 @@ Key fields:
   "schema_version": 1,
   "run_id": "job-id",
   "input_type": "image|images|pdf|pptx",
-  "max_concurrent_pages": 6,
+  "max_concurrent_pages": 16,
   "image_backend": {},
   "pages": [],
   "notes_manifest": "notes_manifest.json",
@@ -32,6 +32,8 @@ Key fields:
 ```
 
 `image_backend` is written with defaults by `editppt prepare` and may be overwritten by `editppt run backend` when needed.
+
+The concurrency numbers in examples are illustrative. `editppt prepare` resolves the actual ceiling from Codex/session configuration and records its `worker_budget`; the parent shares that ceiling across all active worker types as described in `SKILL.md` → Concurrency.
 
 `editppt run finalize` writes two final decks and reports both paths in `final/run_summary.json`:
 
@@ -56,7 +58,7 @@ Structure:
 {
   "schema_version": 1,
   "run_id": "job-id",
-  "max_concurrent_pages": 6,
+  "max_concurrent_pages": 16,
   "pages": [
     {
       "page_id": "page_001",

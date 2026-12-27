@@ -13,6 +13,8 @@ editppt image generate/edit/batch ...
 
 ## Upstream Responsibility
 
+Codex OAuth uses a Responses coordinator model separately from the image tool's `gpt-image-2`. The coordinator is selected from nonempty `CODEX_RESPONSES_MODEL`, then the top-level `model` in `CODEX_HOME/config.toml` (otherwise `~/.codex/config.toml`), then `gpt-6-astra`. This avoids an obsolete hard-coded coordinator while keeping image generation on `gpt-image-2`. `editppt image ... --dry-run` reports both models. The separation follows the [official image-generation guide](https://developers.openai.com/api/docs/guides/image-generation).
+
 The upstream medical worker may write:
 
 - `ppt_plan.json`

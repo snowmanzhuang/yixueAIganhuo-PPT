@@ -3,10 +3,12 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
+from worker_budget import default_worker_limit
+
 
 ACTIVE_PAGE_STATUSES = {"dispatched"}
 DISPATCHABLE_PAGE_STATUSES = {"pending"}
-DEFAULT_MAX_CONCURRENT_PAGES = 6
+DEFAULT_MAX_CONCURRENT_PAGES = default_worker_limit()
 
 
 def now_iso():

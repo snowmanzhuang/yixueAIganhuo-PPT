@@ -32,7 +32,10 @@ def load_json(path: Path) -> tuple[dict[str, Any] | None, str | None]:
 
 def is_sources_placeholder_path(path: Path) -> bool:
     parts = [part.casefold() for part in path.parts]
-    return any(parts[index : index + 2] == ["slides", "sources"] for index in range(len(parts) - 1))
+    return any(
+        parts[index : index + 2] == ["slides", "sources"]
+        for index in range(len(parts) - 1)
+    )
 
 
 def image_metrics(path: Path) -> tuple[dict[str, Any] | None, str | None]:
@@ -105,7 +108,9 @@ def validate(slide: Path, result_path: Path) -> dict[str, Any]:
         if not checks["passed"]:
             errors.append("slide result passed must be true")
         if not checks["provenance"]:
-            errors.append("slide result provenance must show editppt image generate/edit/batch")
+            errors.append(
+                "slide result provenance must show editppt image generate/edit/batch"
+            )
         if not checks["output_matches_slide"]:
             errors.append("slide result output must point to the validated slide image")
 
@@ -132,12 +137,21 @@ def validate(slide: Path, result_path: Path) -> dict[str, Any]:
         if not checks["aspect_ratio"]:
             errors.append(f"slide image must be 16:9, got {width}x{height}")
         if not checks["nonblank"]:
-            errors.append("slide image appears blank, solid-color, or low-variance placeholder")
+            errors.append(
+                "slide image appears blank, solid-color, or low-variance placeholder"
+            )
 
     checks["not_sources_placeholder"] = not is_sources_placeholder_path(slide)
     if not checks["not_sources_placeholder"]:
-        errors.append("slides/sources paths are reserved for source assets, not generated slide images")
+        errors.append(
+            "slides/sources paths are reserved for source assets, not generated slide images"
+        )
 
+    warnings = []
+    if metrics and (metrics["width"], metrics["height"]) != (2560, 1440):
+        warnings.append(
+            f"Actual {metrics['width']}x{metrics['height']}, preferred 2560x1440"
+        )
     passed = not errors and all(checks.values())
     return {
         "passed": passed,
@@ -145,14 +159,19 @@ def validate(slide: Path, result_path: Path) -> dict[str, Any]:
         "result": str(result_path),
         "checks": checks,
         "metrics": metrics or {},
+        "warnings": warnings,
         "errors": errors,
     }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--slide", required=True, help="Path to generated slides/slideNN.png")
-    parser.add_argument("--result", required=True, help="Path to slide_results/slideNN.json")
+    parser.add_argument(
+        "--slide", required=True, help="Path to generated slides/slideNN.png"
+    )
+    parser.add_argument(
+        "--result", required=True, help="Path to slide_results/slideNN.json"
+    )
     args = parser.parse_args()
 
     payload = validate(Path(args.slide), Path(args.result))

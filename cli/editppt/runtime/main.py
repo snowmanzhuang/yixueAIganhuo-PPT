@@ -116,7 +116,7 @@ def cmd_prepare(args: argparse.Namespace) -> int:
         argv.extend(["--job-dir", args.job_dir])
     if args.dpi:
         argv.extend(["--dpi", str(args.dpi)])
-    if args.max_concurrent_pages:
+    if args.max_concurrent_pages is not None:
         argv.extend(["--max-concurrent-pages", str(args.max_concurrent_pages)])
     argv.extend(args.inputs)
     command = [sys.executable, str(RUNTIME_DIR / "prepare_deck_run.py"), *[str(item) for item in argv]]
@@ -321,7 +321,7 @@ def cmd_page_validate(args: argparse.Namespace) -> int:
 
 
 def cmd_finalize(args: argparse.Namespace) -> int:
-    return run_script("finalize_deck_run.py", [args.run])
+    return run_script("finalize_deck_run.py", [args.run, "--image-only-source", args.image_only_source])
 
 
 def cmd_formula_render_latex(args: argparse.Namespace) -> int:
@@ -484,7 +484,7 @@ CLI backend. The normal path does not require a separate backend command.
     prepare.add_argument("--out-root", metavar="DIR", help="Directory that will contain generated run folders.")
     prepare.add_argument("--job-dir", metavar="DIR", help="Use an explicit run directory instead of auto-generating one.")
     prepare.add_argument("--dpi", type=int, metavar="N", help="Rasterization DPI for PDF/PPT inputs.")
-    prepare.add_argument("--max-concurrent-pages", type=int, metavar="N", help="Maximum concurrent page dispatch slots. Default: 6.")
+    prepare.add_argument("--max-concurrent-pages", type=int, metavar="N", help="Maximum concurrent page workers. Defaults to the Codex/session worker limit; an explicit value may lower it.")
     prepare.add_argument("--no-text-hints", action="store_true", help="Skip per-page text hint generation after preparing pages.")
     prepare.set_defaults(func=cmd_prepare)
 
@@ -611,6 +611,7 @@ Use this only when forcing OpenAI-compatible API metadata or a custom image back
         formatter_class=HELP_FORMATTER,
     )
     finalize.add_argument("run", metavar="RUN", help="Run directory or deck_manifest.json path.")
+    finalize.add_argument("--image-only-source", choices=("source", "preview"), default="source", help="Image-only deck raster source: original slide images (default), or validated reconstructed page previews. Missing/invalid previews fail without fallback.")
     finalize.set_defaults(func=cmd_finalize)
 
     formula = sub.add_parser(

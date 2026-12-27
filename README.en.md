@@ -33,11 +33,20 @@ The left side shows the image-only PPTX, and the right side shows the editable P
 
 ![slide22 editable comparison](docs/editable-comparison-slide22.webp)
 
-## 19 Optional Styles
+## 27 presentation styles
 
-Before generation, you can choose one of styles 001-019. If no style is selected, the default is `001 general medical presentation PPT style`.
+Before generation, you can choose one of styles 001–027. If no style is selected, the default is `001 general medical presentation PPT style`.
 
-![19 styles template overview](docs/style-selector-19-template-overview.webp)
+Styles 001–019 are the base set. Styles 020–027 add painter-inspired designs. The image below shows the first 19. After installation, run `python3 scripts/start-style-selector.py --background` and open the local URL to preview all 27 styles.
+
+![First 19 styles](docs/style-selector-19-template-overview.webp)
+
+## Evidence and speaker notes
+
+- Review the original figures, panels and tables before planning a slide. Clinical images and published tables remain separate movable pictures. Titles, labels and captions remain editable.
+- Each style defines consistent positions and typography for body titles, slide numbers and citations. Covers and closing slides have separate layouts.
+- New decks include detailed Chinese speaker notes by default. Teaching slides typically use 180–280 Chinese characters for image interpretation, reasoning and pitfalls. Request brief notes or no notes if preferred.
+- Ask for PNGs only to review the design before reconstruction. The generator separates visible text from notes. See the [authoring contract](references/authoring-contract.md) for the plan schema and checks.
 
 ## Suitable Use Cases
 
@@ -76,7 +85,9 @@ Then enter the repository and install dependencies:
 
 ```bash
 cd ~/.codex/skills/yixueAIganhuo-PPT
-python3 -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt -e ./cli
+editppt setup
+editppt doctor
 ```
 
 If your environment uses a virtual environment or `uv`, install the dependencies according to your own Python environment management approach.
@@ -86,7 +97,7 @@ If your environment uses a virtual environment or `uv`, install the dependencies
 If you do not want to type the commands yourself, you can tell Codex:
 
 ```text
-Install or update https://github.com/snowmanzhuang/yixueAIganhuo-PPT into ~/.codex/skills/yixueAIganhuo-PPT, then enter that directory and install the Python dependencies from requirements.txt.
+Install or update https://github.com/snowmanzhuang/yixueAIganhuo-PPT into ~/.codex/skills/yixueAIganhuo-PPT, then enter that directory and install the dependencies from requirements.txt and editppt from ./cli, then run editppt setup and editppt doctor.
 ```
 
 ## Quick Start
@@ -110,7 +121,7 @@ Please answer these questions first:
 
 1. Page count: how many PPT slides should be generated?
 
-2. Style: open the style selector page, choose one style from 001-019, and reply with the number.
+2. Style: open the style selector page, choose one style from 001–027, and reply with the number.
 If you do not choose, the default is: 001 general prompt style.
 
 3. OCR: no PaddleOCR-VL token was detected.
@@ -141,21 +152,17 @@ A complete run usually creates a directory similar to this:
 
 ```text
 output/yixueAIganhuo-PPT/<run_id>/
-|-- plans/
-|   `-- ppt_plan.json
-|-- prompts/
-|   `-- slideNN.txt
-|-- slides/
-|   `-- slideNN.png
-|-- slide_results/
-|   `-- slideNN.json
-|-- editppt_run/
-|   |-- pages/
-|   |-- manifest.json
-|   `-- final outputs
-|-- editable.pptx
-|-- image-only.pptx
-`-- notes_manifest.json
+├── plans/ppt_plan.json
+├── prompts/                  # slideNN.txt, slideNN.references.json
+├── slides/                   # slideNN.png
+├── slide_results/
+├── PNG/                      # 01.png, 02.png, ...
+├── checks/
+└── editppt_run/
+    ├── pages/
+    ├── deck_manifest.json
+    ├── notes_manifest.json
+    └── final/                # *_edited.pptx, *_image_only.pptx
 ```
 
 Exact filenames may vary depending on the run directory and `editppt` output, but the final report will clearly list:

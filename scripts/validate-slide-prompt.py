@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from hashlib import sha256
 import json
 import re
 from pathlib import Path
@@ -39,9 +40,8 @@ def continuity_ok(text: str, slide_number: int) -> bool:
         return "母版" in text or "visual template" in lowered or "master" in lowered
     if slide_number == 2:
         return "slide01" in lowered or "第 1 页" in text or "第1页" in text
-    return (
-        ("slide01" in lowered or "第 1 页" in text or "第1页" in text)
-        and ("slide02" in lowered or "第 2 页" in text or "第2页" in text)
+    return ("slide01" in lowered or "第 1 页" in text or "第1页" in text) and (
+        "slide02" in lowered or "第 2 页" in text or "第2页" in text
     )
 
 
@@ -91,9 +91,8 @@ def validate(prompt: Path, slide_number: int) -> dict[str, Any]:
         and ("slide_id" in text or "slide_number" in text)
         and ("core_message" in text or "title" in text)
     )
-    checks["layout_geometry"] = (
-        ("布局" in text or "layout" in lowered)
-        and ("证据" in text or "evidence" in lowered or "region" in lowered)
+    checks["layout_geometry"] = ("布局" in text or "layout" in lowered) and (
+        "证据" in text or "evidence" in lowered or "region" in lowered
     )
     checks["evidence_or_asset_binding"] = any(
         term in lowered for term in ["figure", "asset", "evidence"]
@@ -103,24 +102,79 @@ def validate(prompt: Path, slide_number: int) -> dict[str, Any]:
     checks["not_summary_only"] = line_count >= MIN_LINE_COUNT and checks["min_length"]
 
     if not checks["min_length"]:
-        errors.append(f"prompt is too short for rich GPT Image 2 slide generation: {len(text)} chars")
+        errors.append(
+            f"prompt is too short for rich GPT Image 2 slide generation: {len(text)} chars"
+        )
     if not checks["gpt_image_instruction"]:
-        errors.append("prompt must explicitly target GPT Image 2 and a complete 16:9 PowerPoint/PPT page")
+        errors.append(
+            "prompt must explicitly target GPT Image 2 and a complete 16:9 PowerPoint/PPT page"
+        )
     if not checks["style_key_expansion"]:
-        errors.append("prompt must include expanded style key sections, not a short style summary")
+        errors.append(
+            "prompt must include expanded style key sections, not a short style summary"
+        )
     if not checks["slide_plan"]:
         errors.append("prompt must include the slide-specific plan from ppt_plan.json")
     if not checks["layout_geometry"]:
-        errors.append("prompt must include concrete layout geometry and evidence/region instructions")
+        errors.append(
+            "prompt must include concrete layout geometry and evidence/region instructions"
+        )
     if not checks["evidence_or_asset_binding"]:
-        errors.append("prompt must include evidence, Figure, or asset binding instructions")
+        errors.append(
+            "prompt must include evidence, Figure, or asset binding instructions"
+        )
     if not checks["negative_constraints"]:
         errors.append("prompt must include explicit negative constraints")
     if not checks["continuity"]:
-        errors.append("prompt must include slide continuity or master-template instructions")
+        errors.append(
+            "prompt must include slide continuity or master-template instructions"
+        )
     if not checks["not_summary_only"]:
-        errors.append("prompt appears summary-style rather than a complete generation prompt")
+        errors.append(
+            "prompt appears summary-style rather than a complete generation prompt"
+        )
 
+    checks["required_sections"] = all(
+        x in text
+        for x in ("## 4. 页面生成硬性要求", "## 5. 连续性规则", "样本量", "统计结果")
+    )
+    checks["no_plan_leak"] = not any(
+        x in text
+        for x in (
+            "speaker_notes_zh",
+            "/Users/",
+            "/home/",
+            "bbox_pct",
+            "generation_keys",
+        )
+    )
+    if not checks["required_sections"]:
+        errors.append("Missing hard requirements or continuity section")
+    if not checks["no_plan_leak"]:
+        errors.append("Internal plan metadata in prompt")
+    try:
+        side = json.loads(
+            prompt.with_suffix(".references.json").read_text(encoding="utf-8")
+        )
+        checks["prompt_hash"] = (
+            side["prompt_sha256"] == sha256(prompt.read_bytes()).hexdigest()
+            and side["slide_number"] == slide_number
+        )
+        checks["style_hash"] = (
+            side["style_sha256"]
+            == sha256(Path(side["style_json"]).read_bytes()).hexdigest()
+        )
+        checks["inputs"] = side["reference_images"] == [
+            a["path"] for a in side["reference_roles"]
+        ] and all(
+            sha256(Path(a["path"]).read_bytes()).hexdigest() == a["sha256"]
+            for a in side["reference_roles"] + side["figure_inputs"]
+        )
+        for key in ("prompt_hash", "style_hash", "inputs"):
+            if not checks[key]:
+                errors.append(f"{key} mismatch: rebuild from plan")
+    except (OSError, KeyError, ValueError, TypeError) as exc:
+        errors.append("Cannot verify prompt sidecar: " + str(exc))
     passed = not errors and all(checks.values())
     return {
         "passed": passed,
