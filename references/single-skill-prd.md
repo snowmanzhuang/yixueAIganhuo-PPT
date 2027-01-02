@@ -69,7 +69,7 @@ Do not treat a source-material PDF as an already-generated deck. 研究论文 PD
 
 `FULL_AUTHORING_FROM_SOURCE` 下，final PPTX is invalid unless:
 
-1. 每页 `prompts/slideNN.txt` 是 rich prompt schema 生成的 GPT Image 2 页面提示词，并通过 `scripts/validate-slide-prompt.py`。
+1. 每页 `prompts/slideNN.txt` 是 rich prompt schema 生成的 GPT Image 2.6 页面提示词，并通过 `scripts/validate-slide-prompt.py`。
 2. 每页 `slides/slideNN.png` 由 `editppt image generate/edit/batch` 生成，而不是 `@oai/artifact-tool`、python-pptx、HTML/SVG 截图、本地 PIL 合成或 direct native PPT generation。
 3. 每页 `slide_results/slideNN.json` 记录 `status: "IMAGE_READY"`、`passed: true`、`image_backend.tool_call: "editppt image generate/edit/batch"`。
 4. 每页生成图进入 `editppt prepare` 或 `editppt run add-page` 前通过 `scripts/validate-slide-ready.py`。
@@ -208,7 +208,7 @@ editppt run finalize <task>/editppt_run
 - 只调用 `$yixueAIganhuo-PPT` 即可执行完整医学 PPT 到可编辑 PPTX workflow。
 - 主 `SKILL.md` 明确说明 `yixueAIganhuo-PPT` 是唯一完整 skill。
 - 主 `SKILL.md` 明确 Task Routing：research/material PDF 默认走完整制作流程；已有图像型 deck 才走直接转换流程。
-- 主 `SKILL.md` 明确 Full Authoring Hard Gate：final PPTX is invalid unless prompts、GPT Image 2 slide images、slide ready preflight、page worker record 和 finalize 全部完成。
+- 主 `SKILL.md` 明确 Full Authoring Hard Gate：final PPTX is invalid unless prompts、GPT Image 2.6 slide images、slide ready preflight、page worker record 和 finalize 全部完成。
 - 主 `SKILL.md` 明确 Ask the user for the target slide count、Do not default to any page count、`target_slide_count_confirmed` 和 `TARGET_SLIDE_COUNT`。
 - 主 `SKILL.md` 明确 parent context budget：Do not perform medical PPT planning in the parent thread，父 agent 只收 structured artifacts only。
 - 主流程不依赖 `image-to-editable-ppt/SKILL.md`。

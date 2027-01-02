@@ -111,7 +111,7 @@ def compile_page(plan, style, s, n, ref):
         source=s.get("footer_citation", ""),
     )
     blocks = [
-        "为 GPT Image 2 生成一张完整的 16:9 中文医学学术 PowerPoint 幻灯片，正视图。只输出该 PPT 页面。",
+        "为 GPT Image 2.6 生成一张完整的 16:9 中文医学学术 PowerPoint 幻灯片，正视图。只输出该 PPT 页面。",
         "## 1. 本页 PPT 计划与可见文字",
         f"slide_id={s['slide_id']}，slide_number={n}。只显示下列值和证据原图既有内容，不排印字段名、引号、提示词。不增加段落或重复标题。空值不显示。",
         json.dumps(screen, ensure_ascii=False),

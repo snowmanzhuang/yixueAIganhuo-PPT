@@ -1,8 +1,8 @@
 {
   "metadata": {
     "name": "通用医学汇报PPT风格提示词",
-    "purpose": "为 GPT Image 2 提供医学学术 PPT 生图的全局风格、连续性、科研插图、原图嵌入和负面约束提示词。",
-    "usage": "按 key 读取并组合为 GPT Image 2 prompt。",
+    "purpose": "为 GPT Image 2.6 提供医学学术 PPT 生图的全局风格、连续性、科研插图、原图嵌入和负面约束提示词。",
+    "usage": "按 key 读取并组合为 GPT Image 2.6 prompt。",
     "language": "zh-CN"
   },
   "global": {

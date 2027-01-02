@@ -451,8 +451,8 @@ runtime. API keys are masked in command output.
 """,
         formatter_class=HELP_FORMATTER,
         epilog="""Examples:
-  editppt config --api-key "your-api-key" --model gpt-image-2
-  editppt config --api-key "your-api-key" --base-url https://example.test/v1 --model openai/gpt-image-2
+  editppt config --api-key "your-api-key" --model gpt-image-2.6
+  editppt config --api-key "your-api-key" --base-url https://example.test/v1 --model openai/gpt-image-2.6
   editppt config --clear-base-url
 """,
     )
@@ -531,7 +531,7 @@ Use this only when forcing OpenAI-compatible API metadata or a custom image back
         formatter_class=HELP_FORMATTER,
         epilog="""Examples:
   editppt run backend <run>
-  editppt run backend <run> --mode openai-compatible-api --model openai/gpt-image-2
+  editppt run backend <run> --mode openai-compatible-api --model openai/gpt-image-2.6
 """,
     )
     backend.add_argument("run", metavar="RUN", help="Run directory or deck_manifest.json path.")
@@ -739,8 +739,8 @@ asset-sheet splitting inside page directories.
 
 Setup:
   codex login
-  editppt config --api-key "your-api-key" --model gpt-image-2
-  editppt config --api-key "your-api-key" --base-url https://example.test/v1 --model openai/gpt-image-2
+  editppt config --api-key "your-api-key" --model gpt-image-2.6
+  editppt config --api-key "your-api-key" --base-url https://example.test/v1 --model openai/gpt-image-2.6
 
 Patterns:
   editppt image edit --image pages/page_001/source.png --prompt-file clean-base.prompt.txt --out pages/page_001/assets/clean-base.png

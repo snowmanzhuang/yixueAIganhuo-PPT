@@ -12,7 +12,7 @@ By default, the skill delivers both an **image-only PPTX** and an **object-level
 `yixueAIganhuo-PPT` is a Codex skill for automated medical PowerPoint creation. It separates medical source understanding, slide visual generation, and editable PPT reconstruction into three stages:
 
 1. **Parent agent orchestration for upstream planning**: reads papers, PDFs, figures, and screenshots, then completes medical understanding, figure inventory, PPT structure planning, and per-slide speaker notes.
-2. **Middle-stage GPT Image 2 image-only slide generation**: generates medical academic slide images page by page with a consistent visual style, then assembles an image-only PPTX.
+2. **Middle-stage GPT Image 2.6 image-only slide generation**: generates medical academic slide images page by page with a consistent visual style, then assembles an image-only PPTX.
 3. **Downstream page-worker editable reconstruction**: decomposes each slide image into text, image assets, lines, cards, tables, axes, and native PowerPoint shapes, then generates an editable PPTX.
 
 The default final deliverables are:
@@ -63,7 +63,7 @@ Styles 001–019 are the base set. Styles 020–027 add painter-inspired designs
 
 This project is used as a Codex skill and needs to run in a Codex environment. **GPT Pro** is recommended for the complete workflow.
 
-Plus users can also use it, but the token budget may be better suited to **image-only PPTX generation**. Running the full chain, including upstream medical planning, GPT Image 2 page-by-page generation, and downstream page-worker editable reconstruction, may hit token or task-length limits.
+Plus users can also use it, but the token budget may be better suited to **image-only PPTX generation**. Running the full chain, including upstream medical planning, GPT Image 2.6 page-by-page generation, and downstream page-worker editable reconstruction, may hit token or task-length limits.
 
 ### 2. PaddleOCR-VL API Token
 

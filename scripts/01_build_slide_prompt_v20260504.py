@@ -142,7 +142,7 @@ def build_prompt(plan, style, slide, slide_number, style_reference=None):
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Build a detailed GPT Image 2 slide prompt from ppt_plan.json and selected style JSON keys."
+        description="Build a detailed GPT Image 2.6 slide prompt from ppt_plan.json and selected style JSON keys."
     )
     parser.add_argument(
         "style_selector",

@@ -248,14 +248,14 @@ def post_json_with_retries(req: urllib.request.Request, *, timeout: int, retries
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate one GPT Image 2 PPT slide image through OpenAI, OpenAI-compatible, or local CLIProxyAPI providers.")
+    parser = argparse.ArgumentParser(description="Generate one GPT Image 2.6 PPT slide image through OpenAI, OpenAI-compatible, or local CLIProxyAPI providers.")
     parser.add_argument("--provider-kind", choices=sorted(PROVIDER_DEFAULTS), default="openai_api")
     parser.add_argument("--prompt", help="Prompt text for image generation")
     parser.add_argument("--prompt-file", help="UTF-8 text file containing the prompt")
     parser.add_argument("--out", required=True, help="Output image path, usually .png")
     parser.add_argument("--image", action="append", default=[], help="Input/reference image path. Repeat for multiple images. Uses /v1/images/edits.")
     parser.add_argument("--size", default="2560x1440", help="Image size, default: 2560x1440")
-    parser.add_argument("--model", default="gpt-image-2", help="Image model, default: gpt-image-2")
+    parser.add_argument("--model", default="gpt-image-2.6", help="Image model, default: gpt-image-2.6")
     parser.add_argument("--base-url", help="Provider base URL ending before /images, for example https://api.openai.com/v1")
     parser.add_argument("--api-key-env", help="Environment variable containing the API key")
     parser.add_argument("--api-key", help="API key. Prefer environment variables instead of passing secrets on the command line.")

@@ -28,9 +28,9 @@ Mandatory image backend:
 
 Prompt quality gate:
 - Do not accept summary-style prompts.
-- The prompt file must be a rich GPT Image 2 slide prompt with expanded style-key text, slide-specific plan, concrete layout geometry, evidence/asset binding instructions, negative constraints, and continuity rules.
+- The prompt file must be a rich GPT Image 2.6 slide prompt with expanded style-key text, slide-specific plan, concrete layout geometry, evidence/asset binding instructions, negative constraints, and continuity rules.
 - If the prompt has not passed `yixueAIganhuo-PPT/scripts/validate-slide-prompt.py`, stop and return `status=failed` instead of generating from a weak prompt.
-- If `editppt image` or its GPT Image 2 backend is unavailable, stop and report the blocker. Do not switch to artifact-tool, python-pptx, HTML/SVG screenshots, or native PPTX generation.
+- If `editppt image` or its GPT Image 2.6 backend is unavailable, stop and report the blocker. Do not switch to artifact-tool, python-pptx, HTML/SVG screenshots, or native PPTX generation.
 
 Output must be a complete 16:9 PowerPoint page image: title, body text, evidence regions, citations/notes if requested, and visual design all inside the generated image. Preferred canvas is 2560x1440.
 

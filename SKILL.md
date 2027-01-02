@@ -43,7 +43,7 @@ Default new decks include an ending within the requested count and detailed spok
 - `scripts/start-style-selector.py`: launches the local style selector page from the skill bundle.
 - `scripts/classify-task-route.py`: lightweight helper for initial task-route classification.
 - `scripts/resolve-worker-budget.py`: resolve the shared worker ceiling from Codex configuration and current session capacity.
-- `scripts/validate-slide-prompt.py`: full-authoring rich GPT Image 2 prompt gate before slide-image worker dispatch.
+- `scripts/validate-slide-prompt.py`: full-authoring rich GPT Image 2.6 prompt gate before slide-image worker dispatch.
 - `scripts/validate-slide-ready.py`: full-authoring preflight gate before downstream conversion commands.
 - `prompts/medical-upstream-worker.md`: prompt template for medical planning workers.
 - `prompts/medical-slide-image-worker.md`: prompt template for single-slide image generation workers.

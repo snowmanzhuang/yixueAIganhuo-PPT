@@ -68,7 +68,7 @@ The script writes the prompt file and prints JSON with `prompt_file`, `page_id`,
 python <skill-root>/scripts/validate-slide-prompt.py --prompt <task>/prompts/slide01.txt --slide-number 1
 ```
 
-Purpose: validate that a full-authoring slide prompt is a rich GPT Image 2 generation prompt before dispatching a 页面生成 worker. It rejects summary-style prompts, missing expanded style-key text, missing slide-plan content, missing layout geometry, missing evidence/asset binding instructions, missing negative constraints, or missing continuity rules.
+Purpose: validate that a full-authoring slide prompt is a rich GPT Image 2.6 generation prompt before dispatching a 页面生成 worker. It rejects summary-style prompts, missing expanded style-key text, missing slide-plan content, missing layout geometry, missing evidence/asset binding instructions, missing negative constraints, or missing continuity rules.
 
 ## Pre-Run Check
 

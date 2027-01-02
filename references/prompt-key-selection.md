@@ -2,7 +2,7 @@
 
 Use the numbered style prompt JSON files under `references/` as the style prompt source. The default style is `references/001_通用医学汇报PPT风格提示词.json`.
 
-Do not send the entire JSON file to GPT Image 2. Select only the keys needed for the current slide, but always expand the selected keys into their full text before calling GPT Image 2. Do not replace the selected style keys with a short summary such as "medical academic style".
+Do not send the entire JSON file to GPT Image 2.6. Select only the keys needed for the current slide, but always expand the selected keys into their full text before calling GPT Image 2.6. Do not replace the selected style keys with a short summary such as "medical academic style".
 
 Use [authoring-contract.md](authoring-contract.md) for required plan fields and post-generation checks. Only visible text, per-page art direction, geometry, role-specific inputs and the chosen style rules are sent to the image model. Presenter notes, filenames and internal data stay outside prompts. The builder compiles directly to this format. Retain the prompt, sidecar and hashes unmodified.
 
@@ -127,6 +127,6 @@ If validation fails, fix the prompt or upstream plan. Do not generate from a sum
 
 ## Asset Use Rules
 
-Treat original figures as evidence, not decoration. Bind each major original figure to one slide unless there is a clear reason to reuse it. Do not fill every slide with original figures mechanically. Preserve each embedded asset's original aspect ratio exactly in the first-pass GPT Image 2 slide image; never stretch, squeeze, deform, or crop it into a different ratio. If the target region has a different shape, fit proportionally and use padding, a framed evidence box, or whitespace.
+Treat original figures as evidence, not decoration. Bind each major original figure to one slide unless there is a clear reason to reuse it. Do not fill every slide with original figures mechanically. Preserve each embedded asset's original aspect ratio exactly in the first-pass GPT Image 2.6 slide image; never stretch, squeeze, deform, or crop it into a different ratio. If the target region has a different shape, fit proportionally and use padding, a framed evidence box, or whitespace.
 
 If the backend cannot accept image inputs, do not pretend that an original figure was embedded. Stop and ask for a compatible backend or a revised workflow.

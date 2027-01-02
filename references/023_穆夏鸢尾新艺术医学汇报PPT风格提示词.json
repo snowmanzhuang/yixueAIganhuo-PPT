@@ -1,8 +1,8 @@
 {
   "metadata": {
     "name": "穆夏鸢尾新艺术医学汇报PPT风格提示词",
-    "purpose": "为 GPT Image 2 提供穆夏鸢尾新艺术医学汇报PPT风格提示词的全局风格、逐页连续性、科研插图、原图嵌入与负面约束，用于按实际医学内容生成可复用的学术演示页面。",
-    "usage": "按 key 读取并组合为 GPT Image 2 prompt；生成时须同时提供 visual_reference 指向的已批准样张作为风格参考，按本次实际主题、内容与页型生成新页面。",
+    "purpose": "为 GPT Image 2.6 提供穆夏鸢尾新艺术医学汇报PPT风格提示词的全局风格、逐页连续性、科研插图、原图嵌入与负面约束，用于按实际医学内容生成可复用的学术演示页面。",
+    "usage": "按 key 读取并组合为 GPT Image 2.6 prompt；生成时须同时提供 visual_reference 指向的已批准样张作为风格参考，按本次实际主题、内容与页型生成新页面。",
     "language": "zh-CN",
     "index": "023",
     "artist": "穆夏",

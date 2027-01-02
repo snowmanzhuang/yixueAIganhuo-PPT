@@ -12,7 +12,7 @@
 `yixueAIganhuo-PPT` 是一个面向 Codex 的医学 PPT 自动化 skill。它把医学材料理解、幻灯片视觉生成和可编辑 PPT 重建拆成三段：
 
 1. **父 agent 编排上游**：读取论文、PDF、Figure、截图，完成医学理解、Figure 盘点、PPT 结构规划和每页讲稿备注。
-2. **中游 GPT Image 2 生成图片型 PPT**：按页生成统一风格的医学学术 slide image，并组装图片型 PPTX。
+2. **中游 GPT Image 2.6 生成图片型 PPT**：按页生成统一风格的医学学术 slide image，并组装图片型 PPTX。
 3. **下游 page worker 重建可编辑 PPT**：把每页图像拆解成文字、图片资产、线条、卡片、表格、坐标轴和 PPT 原生 shape，最终生成可编辑 PPTX。
 
 最终默认交付：
@@ -63,7 +63,7 @@
 
 本项目作为 Codex skill 使用，需要在 Codex 环境中运行。推荐使用 **GPT Pro** 会员完成完整流程。
 
-Plus 会员也可以使用，但 token 额度可能更适合**只生成图片型 PPTX**；如果要完整跑完医学上游规划、GPT Image 2 按页生成、下游 page worker 可编辑重建，可能会遇到 token 或任务长度限制。
+Plus 会员也可以使用，但 token 额度可能更适合**只生成图片型 PPTX**；如果要完整跑完医学上游规划、GPT Image 2.6 按页生成、下游 page worker 可编辑重建，可能会遇到 token 或任务长度限制。
 
 ### 2. PaddleOCR-VL API token
 

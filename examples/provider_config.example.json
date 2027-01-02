@@ -20,7 +20,7 @@
     "kind": "local_cliproxyapi",
     "base_url": "http://127.0.0.1:8317/v1",
     "api_key_env": "CLIPROXYAPI_KEY",
-    "model": "gpt-image-2",
+    "model": "gpt-image-2.6",
     "size": "2560x1440",
     "timeout_seconds": 600,
     "supports_text_to_image": true,

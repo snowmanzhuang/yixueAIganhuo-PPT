@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a rich GPT Image 2 slide prompt before image-worker dispatch."""
+"""Validate a rich GPT Image 2.6 slide prompt before image-worker dispatch."""
 
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def validate(prompt: Path, slide_number: int) -> dict[str, Any]:
     checks["prompt_exists"] = True
     checks["min_length"] = len(text) >= MIN_PROMPT_CHARS
     checks["gpt_image_instruction"] = (
-        "gpt image 2" in lowered
+        ("gpt image 2" in lowered or "gpt-image-2" in lowered)
         and "16:9" in text
         and ("ppt" in lowered or "powerpoint" in lowered)
     )
@@ -103,11 +103,11 @@ def validate(prompt: Path, slide_number: int) -> dict[str, Any]:
 
     if not checks["min_length"]:
         errors.append(
-            f"prompt is too short for rich GPT Image 2 slide generation: {len(text)} chars"
+            f"prompt is too short for rich GPT Image 2.6 slide generation: {len(text)} chars"
         )
     if not checks["gpt_image_instruction"]:
         errors.append(
-            "prompt must explicitly target GPT Image 2 and a complete 16:9 PowerPoint/PPT page"
+            "prompt must explicitly target GPT Image 2.6 (or GPT Image 2) and a complete 16:9 PowerPoint/PPT page"
         )
     if not checks["style_key_expansion"]:
         errors.append(

@@ -4,13 +4,13 @@
 
 ## Core Principle
 
-PaddleOCR v5识别出的任何文本都应完整传递给 GPT Image 2 和后续 PPTX 文本层，不由大模型主观过滤。
+PaddleOCR v5识别出的任何文本都应完整传递给 GPT Image 2.6 和后续 PPTX 文本层，不由大模型主观过滤。
 
 The editable PPTX is reconstructed as:
 
 ```text
 slide
-  ├─ bottom layer: GPT Image 2 clean no-text background PNG
+  ├─ bottom layer: GPT Image 2.6 clean no-text background PNG
   └─ top layer: editable text boxes from OCR items
 ```
 

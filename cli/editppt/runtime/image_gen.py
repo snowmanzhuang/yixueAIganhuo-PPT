@@ -26,7 +26,7 @@ from io import BytesIO
 
 from worker_budget import codex_config_path
 
-DEFAULT_MODEL = "gpt-image-2"
+DEFAULT_MODEL = "gpt-image-2.6"
 DEFAULT_SIZE = "2560x1440"
 DEFAULT_QUALITY = "medium"
 DEFAULT_OUTPUT_FORMAT = "png"
@@ -101,8 +101,8 @@ Backend selection:
 
 Setup:
   codex login
-  editppt config --api-key "your-api-key" --model gpt-image-2
-  editppt config --api-key "your-api-key" --base-url https://example.test/v1 --model openai/gpt-image-2
+  editppt config --api-key "your-api-key" --model gpt-image-2.6
+  editppt config --api-key "your-api-key" --base-url https://example.test/v1 --model openai/gpt-image-2.6
 
 Input image rules:
   generate creates a new image from prompt only.
@@ -585,7 +585,7 @@ def _validate_model(model: str) -> None:
     if GPT_IMAGE_MODEL_PREFIX not in model:
         _die(
             "model must be a GPT Image model name containing 'gpt-image-' "
-            "(for example gpt-image-2, openai/gpt-image-2, gpt-image-1.5, "
+            "(for example gpt-image-2.6, openai/gpt-image-2.6, gpt-image-2, gpt-image-1.5, "
             "gpt-image-1, or gpt-image-1-mini)."
         )
 
@@ -608,7 +608,7 @@ def _validate_model_specific_options(
         return
     if background == "transparent":
         _die(
-            "transparent backgrounds are not supported in gpt-image-2, the latest model. "
+            "transparent backgrounds are not supported in gpt-image-2 models (including gpt-image-2.6). "
             "Use --model gpt-image-1.5 --background transparent --output-format png instead."
         )
 
@@ -1692,7 +1692,7 @@ def _add_shared_args(
     include_prompt: bool = True,
     include_out: bool = True,
 ) -> None:
-    parser.add_argument("--model", default=_default_model(), help="Image model. Defaults to IMAGE_TO_EDITABLE_PPT_IMAGE_MODEL or gpt-image-2.")
+    parser.add_argument("--model", default=_default_model(), help="Image model. Defaults to IMAGE_TO_EDITABLE_PPT_IMAGE_MODEL or gpt-image-2.6.")
     if include_prompt:
         parser.add_argument("--prompt", help="Prompt text. Use this or --prompt-file.")
         parser.add_argument("--prompt-file", help="Read prompt text from a file, or '-' for stdin.")

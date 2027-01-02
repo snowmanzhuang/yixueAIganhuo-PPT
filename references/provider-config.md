@@ -7,13 +7,13 @@
 ```bash
 editppt setup
 editppt doctor
-editppt config --api-key "<key>" --base-url "<openai-compatible-base-url>" --model gpt-image-2
+editppt config --api-key "<key>" --base-url "<openai-compatible-base-url>" --model gpt-image-2.6
 editppt image generate/edit/batch ...
 ```
 
 ## Upstream Responsibility
 
-Codex OAuth uses a Responses coordinator model separately from the image tool's `gpt-image-2`. The coordinator is selected from nonempty `CODEX_RESPONSES_MODEL`, then the top-level `model` in `CODEX_HOME/config.toml` (otherwise `~/.codex/config.toml`), then `gpt-6-astra`. This avoids an obsolete hard-coded coordinator while keeping image generation on `gpt-image-2`. `editppt image ... --dry-run` reports both models. The separation follows the [official image-generation guide](https://developers.openai.com/api/docs/guides/image-generation).
+Codex OAuth uses a Responses coordinator model separately from the image tool's `gpt-image-2.6`. The coordinator is selected from nonempty `CODEX_RESPONSES_MODEL`, then the top-level `model` in `CODEX_HOME/config.toml` (otherwise `~/.codex/config.toml`), then `gpt-6-astra`. This avoids an obsolete hard-coded coordinator while keeping image generation on `gpt-image-2.6`. `editppt image ... --dry-run` reports both models. The separation follows the [official image-generation guide](https://developers.openai.com/api/docs/guides/image-generation).
 
 The upstream medical worker may write:
 
@@ -33,7 +33,7 @@ The parent passes each slide image worker:
   "image_backend": {
     "tool_name": "editppt image",
     "tool_call": "editppt image generate/edit/batch",
-    "model": "gpt-image-2",
+    "model": "gpt-image-2.6",
     "mode_policy": "generate-or-edit-per-slide",
     "input_context_policy": "pass source Figures and style references with editppt image edit --image"
   }
